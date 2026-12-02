@@ -1,4 +1,6 @@
 function init() {
 
-    console.log("test");
+pokemonList();
+getCardTemplate (pokemon);
+
 }
