@@ -1,6 +1,6 @@
 function init() {
 
 pokemonList();
-getCardTemplate (pokemon);
+pokemonListDetails ();
 
 }
