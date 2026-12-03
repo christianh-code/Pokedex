@@ -1,6 +1,5 @@
 function init() {
 
 pokemonList();
-pokemonListDetails ();
 
 }

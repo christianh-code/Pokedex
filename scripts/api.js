@@ -9,12 +9,9 @@ async function pokemonList() {
     list.innerHTML = "";
 
     for (let index = 0; index < pokemon.results.length; index++) {
-        let detailResponse = await fetch(pokemon.results[index].url);
-        details = await detailResponse.json();
+         let detailResponse = await fetch(pokemon.results[index].url);
+         details = await detailResponse.json();
 
-        list.innerHTML += getCardTemplate(
-            pokemon.results[index],
-            details.sprites.front_default
-        );
+        list.innerHTML += getCardTemplate(pokemon.results[index],details.sprites.front_default);
     }
 }
