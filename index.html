@@ -15,14 +15,40 @@
     <script src="scripts/template.js" defer></script>
 
 </head>
-<header class="page-header">
+<body onload="init()"></body>
+ <header class="page-header">
     <div class="header-content">
-        <img class="header-logo" src="./assets/icons/pokeball-logo.png" alt="">
-        <h1>Pokédex</h1>
-    </div>
-</header>
 
-<body onload="init()">
+        <div class="header-brand">
+            <img class="header-logo"
+                 src="./assets/icons/pokeball-logo.png"
+                 alt="">
+            <h1>Pokédex</h1>
+        </div>
+
+        <div class="search-bar">
+            <input
+                id="pokemonSearch"
+                type="search"
+                data-id="search-input"
+                aria-label="Search Pokémon"
+                placeholder="Enter at least 3 letters"
+                minlength="3"
+            >
+
+            <button
+                type="button"
+                data-id="search-button"
+                aria-label="Search Pokémon"
+            >
+                Search
+            </button>
+        </div>
+
+    </div>
+ </header>
+
+
     <main  id="mainContent" class="main-content"  data-id="content">
         <ul id="PokemonList"></ul>
     </main>

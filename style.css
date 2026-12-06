@@ -29,6 +29,9 @@ body {
 }
 
 .header-content {
+
+    justify-content: space-between;
+    flex-wrap: wrap;
     max-width: 1440px;
     margin: 0 auto;
     padding: 20px;
@@ -48,6 +51,43 @@ body {
     height: 40px;
     object-fit: contain;
 }
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.search-bar input {
+    width: 220px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    font: inherit;
+}
+
+.search-bar button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #ef5350;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #d32f2f;
+}
+
 
 .page-footer {
     padding: 20px;
