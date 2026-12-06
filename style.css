@@ -15,6 +15,51 @@
 
     background-color: white;
     width: 100%;
+    object-fit: cover;
 
+}
 
+body {
+    margin: 0;
+}
+
+.page-header {
+    background-color: #0b2630;
+    color: white;
+}
+
+.header-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.page-footer {
+    padding: 20px;
+    background-color: #0b2630;
+    color: white;
+    text-align: center;
+}
+
+.page-footer p {
+    margin: 0 0 8px;
+}
+
+.page-footer a {
+    color: white;
 }
