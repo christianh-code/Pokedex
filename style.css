@@ -1,5 +1,6 @@
 *{
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
  }
 
 body {
@@ -180,6 +181,11 @@ body {
     display: none;
 }
 
+.spinner-hidden {
+
+    display: none;
+    
+}
 
 .pokemon-types {
 
@@ -196,6 +202,31 @@ body {
     font-size: 14px;
     font-weight: 600;
 
+}
+
+#loadMoreButton {
+
+    display: block;
+    margin: 24px auto 0;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #ef5350;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+
+}
+
+#loadMoreButton:hover {
+
+    background-color: #d32f2f;
+
+}
+
+#loadMoreButton:disabled {
+    background-color: #666666;
+    cursor: wait;
 }
 
 

@@ -1,8 +1,18 @@
-function init() {
-
-pokemonList();
-
+async function init() {
+    await loadMorePokemon();
 }
+
+
+async function loadMorePokemon() {
+    let loadButton = document.getElementById("loadMoreButton");
+
+    if (loadButton.disabled) return;
+
+    loadButton.disabled = true;
+    await pokemonList();
+    loadButton.disabled = pokemon.next === null;
+}
+
 
 function checkSearchInput() {
     let searchText = document.getElementById("pokemonSearch").value.trim();
@@ -16,6 +26,7 @@ function checkSearchInput() {
         searchHint.classList.add("d-none");
     }
 }
+
 
 function searchPokemon() {
     let searchText = document.getElementById("pokemonSearch").value.trim().toLowerCase();
