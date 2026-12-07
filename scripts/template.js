@@ -38,7 +38,7 @@ function getDialogTemplate(singlePokemon) {
         </div>
 
         <div class="dialog-tabs">
-            <button type="button">Main</button>
+            <button type="button" onclick="showMainTab(${singlePokemon.id})">Main</button>
             <button type="button">Stats</button>
             <button type="button">Evo Chain</button>
         </div>

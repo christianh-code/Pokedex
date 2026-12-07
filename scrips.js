@@ -74,3 +74,35 @@ function openPokemonDialog(pokemonId) {
 function closePokemonDialog() {
     document.getElementById("pokemonDialog").close();
 }
+
+function showMainTab(pokemonId) {
+    for (let index = 0; index < loadedPokemon.length; index++) {
+        if (loadedPokemon[index].id === pokemonId) {
+            document.getElementById("dialogTabContent").innerHTML =
+                getMainTemplate(loadedPokemon[index]);
+            return;
+        }
+    }
+}
+
+function getMainTemplate(singlePokemon) {
+    return `
+        <p>Height: ${singlePokemon.height / 10} m</p>
+        <p>Weight: ${singlePokemon.weight / 10} kg</p>
+        <p>Base Experience: ${singlePokemon.base_experience}</p>
+        <p>Abilities:</p>
+        <ul>
+            ${getAbilitiesTemplate(singlePokemon.abilities)}
+        </ul>
+    `;
+}
+
+function getAbilitiesTemplate(abilities) {
+    let abilitiesHTML = "";
+
+    for (let index = 0; index < abilities.length; index++) {
+        abilitiesHTML += `<li>${abilities[index].ability.name}</li>`;
+    }
+
+    return abilitiesHTML;
+}

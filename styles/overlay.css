@@ -35,3 +35,35 @@
     line-height: 24px;
     text-align: left;
 }
+
+.pokemon-dialog .pokemon-types {
+    justify-content: center;
+}
+
+.dialog-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.dialog-tabs button {
+    flex: 1;
+    cursor: pointer;
+}
+
+#dialogTabContent {
+    text-align: left;
+}
+
+#dialogTabContent p {
+    margin: 12px 0;
+}
+
+#dialogTabContent ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#dialogTabContent li {
+    margin: 6px 0;
+}
