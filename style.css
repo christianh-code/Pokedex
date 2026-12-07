@@ -148,6 +148,19 @@ body {
     background-color: #d32f2f;
 }
 
+.search-error {
+
+    color: #ff7676;
+    flex-basis: 100%;
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.search-error.d-none {
+    display: none;
+}
+
+
 .pokemon-types {
 
     display: flex;

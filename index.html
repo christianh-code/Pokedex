@@ -15,7 +15,7 @@
     <script src="scripts/template.js" defer></script>
 
 </head>
-<body onload="init()"></body>
+<body onload="init()">
  <header class="page-header">
     <div class="header-content">
 
@@ -34,15 +34,24 @@
                 aria-label="Search Pokémon"
                 placeholder="Enter at least 3 letters"
                 minlength="3"
-            >
+                oninput="checkSearchInput()">
+                
 
             <button
+                id="searchButton"
                 type="button"
                 data-id="search-button"
                 aria-label="Search Pokémon"
+                onclick="searchPokemon()"
+                disabled
             >
                 Search
             </button>
+
+            <p id="searchHint" class="search-error d-none">
+                Please enter at least 3 letters.
+            </p>
+          </div>
         </div>
 
     </div>
@@ -54,7 +63,6 @@
     </main>
 
 <footer class="page-footer">
-    <
     <a href="./Imprint.html">Imprint</a>
 </footer>
 

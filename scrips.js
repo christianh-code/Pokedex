@@ -3,3 +3,33 @@ function init() {
 pokemonList();
 
 }
+
+function checkSearchInput() {
+    let searchText = document.getElementById("pokemonSearch").value.trim();
+    let searchHint = document.getElementById("searchHint");
+
+    document.getElementById("searchButton").disabled = searchText.length < 3;
+
+    if (searchText.length < 3) {
+        searchHint.classList.remove("d-none");
+    } else {
+        searchHint.classList.add("d-none");
+    }
+}
+
+function searchPokemon() {
+    let searchText = document.getElementById("pokemonSearch").value.trim().toLowerCase();
+    if (searchText.length < 3) return;
+
+    let cards = document.querySelectorAll("#PokemonList .cardtemplate");
+
+    for (let index = 0; index < cards.length; index++) {
+        let name = cards[index].querySelector("p").textContent.toLowerCase();
+
+        if (name.includes(searchText)) {
+            cards[index].style.display = "flex";
+        } else {
+            cards[index].style.display = "none";
+        }
+    }
+}
