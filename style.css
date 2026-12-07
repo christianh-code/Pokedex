@@ -1,16 +1,14 @@
-*{
+* {
     box-sizing: border-box;
     font-family: Arial, sans-serif;
- }
+}
 
 body {
-
     background-color: #051820;
     margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    
 }
 
 .main-content {
@@ -33,7 +31,6 @@ body {
 }
 
 .cardtemplate {
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -44,11 +41,9 @@ body {
     border-radius: 12px;
     overflow: hidden;
     font-family: Arial, sans-serif;
-
 }
 
 .cardtemplate p {
-
     width: 100%;
     margin: 0;
     padding: 14px;
@@ -60,17 +55,14 @@ body {
     text-transform: capitalize;
 }
 
-.cardtemplate img{
-
+.cardtemplate img {
     width: 100%;
     height: 180px;
     object-fit: contain;
     background-color: white;
-
 }
 
 .cardtemplate:hover {
-
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
@@ -94,15 +86,26 @@ body {
     font-weight: bold;
 }
 
-.page-header {
+.pokemon-types {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+}
 
+.pokemon-type {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: #24434e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.page-header {
     background-color: #0b2630;
     color: white;
-
 }
 
 .header-content {
-
     justify-content: space-between;
     flex-wrap: wrap;
     max-width: 1440px;
@@ -114,38 +117,32 @@ body {
 }
 
 .header-content h1 {
-
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 32px;
 }
 
 .header-logo {
-
     width: 40px;
     height: 40px;
     object-fit: contain;
 }
 
 .header-brand {
-
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
 .search-bar {
-
     display: flex;
     align-items: center;
     gap: 8px;
     max-width: 100%;
     flex-wrap: wrap;
-
 }
 
 .search-bar input {
-
     width: 220px;
     min-width: 0;
     padding: 10px 12px;
@@ -155,7 +152,6 @@ body {
 }
 
 .search-bar button {
-
     padding: 10px 16px;
     border: 0;
     border-radius: 6px;
@@ -166,7 +162,6 @@ body {
 }
 
 .search-bar button:hover {
-
     background-color: #d32f2f;
 }
 
@@ -194,6 +189,7 @@ body {
     justify-content: center;
     background-color: #051820;
     color: white;
+    text-align: center;
 }
 
 .loading-spinner.spinner-hidden {
@@ -204,28 +200,9 @@ body {
     width: 64px;
     height: 64px;
     object-fit: contain;
-    
-}
-
-.pokemon-types {
-
-    display: flex;
-    gap: 8px;
-    padding: 12px;
-}
-
-.pokemon-type {
-
-    padding: 4px 8px;
-    border-radius: 6px;
-    background-color: #24434e;
-    font-size: 14px;
-    font-weight: 600;
-
 }
 
 #loadMoreButton {
-
     display: block;
     margin: 24px auto 0;
     padding: 12px 24px;
@@ -235,30 +212,16 @@ body {
     color: white;
     font: inherit;
     cursor: pointer;
-
 }
 
 #loadMoreButton:hover {
-
     background-color: #d32f2f;
-
 }
 
 #loadMoreButton:disabled {
     background-color: #666666;
     cursor: wait;
 }
-
-.loading-spinner {
-    text-align: center;
-}
-
-.loading-spinner img {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-}
-
 
 .page-footer {
     padding: 20px;

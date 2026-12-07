@@ -23,11 +23,17 @@ function getTypesTemplate(pokemonTypes) {
 
 function getDialogTemplate(singlePokemon) {
     return `
+        <span class="dialog-pokemon-id">#${singlePokemon.id}</span>
         <h2>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</h2>
+
         <img
             src="${singlePokemon.sprites.front_default}"
             alt="${singlePokemon.name}"
             data-id="dialog-image"
         >
+
+        <div class="pokemon-types">
+            ${getTypesTemplate(singlePokemon.types)}
+        </div>
     `;
 }

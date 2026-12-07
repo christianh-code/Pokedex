@@ -1,0 +1,37 @@
+.pokemon-dialog {
+    width: 320px;
+    max-width: calc(100% - 32px);
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #0b2630;
+    color: white;
+    text-align: center;
+}
+
+.pokemon-dialog img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.pokemon-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+#closeDialogButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.dialog-pokemon-id {
+    display: block;
+    height: 24px;
+    line-height: 24px;
+    text-align: left;
+}
