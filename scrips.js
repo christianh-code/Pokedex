@@ -9,7 +9,11 @@ async function loadMorePokemon() {
     if (loadButton.disabled) return;
 
     loadButton.disabled = true;
+    showLoadingSpinner();
+
     await pokemonList();
+
+    disableLoadingSpinner();
     loadButton.disabled = pokemon.next === null;
 }
 
@@ -43,4 +47,12 @@ function searchPokemon() {
             cards[index].style.display = "none";
         }
     }
+}
+
+function showLoadingSpinner() {
+    document.getElementById("loadingSpinner").classList.remove("spinner-hidden");
+}
+
+function disableLoadingSpinner() {
+    document.getElementById("loadingSpinner").classList.add("spinner-hidden");
 }
