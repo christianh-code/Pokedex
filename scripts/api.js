@@ -12,6 +12,6 @@ async function pokemonList() {
          let detailResponse = await fetch(pokemon.results[index].url);
          details = await detailResponse.json();
 
-        list.innerHTML += getCardTemplate(pokemon.results[index], details.sprites.front_default, details.types);
+        list.innerHTML += getCardTemplate(pokemon.results[index], details.sprites.front_default, details.types,details.id);
     }
 }

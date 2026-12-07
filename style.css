@@ -74,6 +74,25 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+}
+
+.card-heading p {
+    width: auto;
+    flex: 1;
+    padding: 0;
+}
+
+.pokemon-id {
+    font-size: 13px;
+    font-weight: bold;
+}
+
 .page-header {
 
     background-color: #0b2630;
