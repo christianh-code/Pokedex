@@ -1,5 +1,5 @@
 function getCardTemplate(singlePokemon, imgPokemon, pokemonTypes, pokemonId) {
-    return `<li class="cardtemplate" onclick="openPokemonDialog(${pokemonId})">
+    return `<li class="cardtemplate type-${pokemonTypes[0].type.name}" onclick="openPokemonDialog(${pokemonId})">
         <div class="card-heading">
             <span class="pokemon-id">#${pokemonId}</span>
             <p>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</p>

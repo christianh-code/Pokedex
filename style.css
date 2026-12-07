@@ -62,6 +62,26 @@ body {
     background-color: white;
 }
 
+.cardtemplate.type-grass img {
+    background-color: #78c850;
+}
+
+.cardtemplate.type-fire img {
+    background-color: #f08030;
+}
+
+.cardtemplate.type-water img {
+    background-color: #6890f0;
+}
+
+.cardtemplate.type-electric img {
+    background-color: #f8d030;
+}
+
+.cardtemplate.type-bug img {
+    background-color: #a8b820;
+}
+
 .cardtemplate:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -110,10 +130,11 @@ body {
     flex-wrap: wrap;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 20px 20px 40px;
     display: flex;
     align-items: center;
     gap: 12px;
+    
 }
 
 .header-content h1 {
@@ -140,6 +161,8 @@ body {
     gap: 8px;
     max-width: 100%;
     flex-wrap: wrap;
+    position: relative;
+
 }
 
 .search-bar input {
@@ -166,10 +189,14 @@ body {
 }
 
 .search-error {
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
     margin: 4px 0 0;
     color: #ff7676;
     text-align: left;
+    padding-bottom: 10px;
 }
 
 .search-error.d-none {
