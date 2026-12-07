@@ -11,9 +11,9 @@
 
 .pokemon-dialog img {
     display: block;
-    width: 200px;
+    width: calc(100% + 40px);
     height: 200px;
-    margin: 0 auto;
+    margin: 0 -20px;
     object-fit: contain;
 }
 
@@ -66,4 +66,24 @@
 
 #dialogTabContent li {
     margin: 6px 0;
+}
+
+.pokemon-dialog .type-grass {
+    background-color: #78c850;
+}
+
+.pokemon-dialog .type-fire {
+    background-color: #f08030;
+}
+
+.pokemon-dialog .type-water {
+    background-color: #6890f0;
+}
+
+.pokemon-dialog .type-electric {
+    background-color: #f8d030;
+}
+
+.pokemon-dialog .type-bug {
+    background-color: #a8b820;
 }

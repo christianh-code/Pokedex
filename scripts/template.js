@@ -28,7 +28,8 @@ function getDialogTemplate(singlePokemon) {
         <h2>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</h2>
 
         <img
-            src="${singlePokemon.sprites.front_default}"
+            class="type-${singlePokemon.types[0].type.name}"
+            src="${singlePokemon.sprites.other["official-artwork"].front_default}"
             alt="${singlePokemon.name}"
             data-id="dialog-image"
         >

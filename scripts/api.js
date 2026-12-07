@@ -19,7 +19,8 @@ async function pokemonList() {
          details = await detailResponse.json();
          loadedPokemon.push(details);
 
-        list.innerHTML += getCardTemplate(pokemon.results[index], details.sprites.front_default, details.types,details.id);
+        list.innerHTML += getCardTemplate(pokemon.results[index], details.sprites.other["official-artwork"].front_default, details.types, details.id);
+        
     }
 
     pokemonOffset += pokemon.results.length;
