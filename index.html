@@ -79,5 +79,19 @@
     <a href="./Imprint.html">Imprint</a>
 </footer>
 
+<dialog id="pokemonDialog" class="pokemon-dialog" data-id="dialog">
+    <button
+        onclick="closePokemonDialog()"
+        id="closeDialogButton"
+        type="button"
+        data-id="close-dialog-button"
+        aria-label="Close Pokémon details"
+    >
+        X
+    </button>
+
+    <div id="dialogContent" data-id="overlay-pokemon-name"></div>
+</dialog>
+
 </body>
 </html>

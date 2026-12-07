@@ -1,5 +1,5 @@
 function getCardTemplate(singlePokemon, imgPokemon, pokemonTypes, pokemonId) {
-    return `<li class="cardtemplate">
+    return `<li class="cardtemplate" onclick="openPokemonDialog(${pokemonId})">
         <div class="card-heading">
             <span class="pokemon-id">#${pokemonId}</span>
             <p>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</p>
@@ -19,4 +19,15 @@ function getTypesTemplate(pokemonTypes) {
     }
 
     return typesHTML;
+}
+
+function getDialogTemplate(singlePokemon) {
+    return `
+        <h2>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</h2>
+        <img
+            src="${singlePokemon.sprites.front_default}"
+            alt="${singlePokemon.name}"
+            data-id="dialog-image"
+        >
+    `;
 }

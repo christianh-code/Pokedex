@@ -2,6 +2,7 @@ let pokemon = [];
 let details = [];
 let pokemonLimit = 30;
 let pokemonOffset = 0;
+let loadedPokemon = [];
 
 
 async function pokemonList() {
@@ -16,6 +17,7 @@ async function pokemonList() {
     for (let index = 0; index < pokemon.results.length; index++) {
          let detailResponse = await fetch(pokemon.results[index].url);
          details = await detailResponse.json();
+         loadedPokemon.push(details);
 
         list.innerHTML += getCardTemplate(pokemon.results[index], details.sprites.front_default, details.types,details.id);
     }

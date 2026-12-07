@@ -56,3 +56,21 @@ function showLoadingSpinner() {
 function disableLoadingSpinner() {
     document.getElementById("loadingSpinner").classList.add("spinner-hidden");
 }
+
+function openPokemonDialog(pokemonId) {
+    for (let index = 0; index < loadedPokemon.length; index++) {
+        if (loadedPokemon[index].id === pokemonId) {
+            let singlePokemon = loadedPokemon[index];
+
+            document.getElementById("dialogContent").innerHTML =
+                getDialogTemplate(singlePokemon);
+
+            document.getElementById("pokemonDialog").showModal();
+            return;
+        }
+    }
+}
+
+function closePokemonDialog() {
+    document.getElementById("pokemonDialog").close();
+}
