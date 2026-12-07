@@ -24,6 +24,7 @@ function getTypesTemplate(pokemonTypes) {
 function getDialogTemplate(singlePokemon) {
     return `
         <span class="dialog-pokemon-id">#${singlePokemon.id}</span>
+
         <h2>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</h2>
 
         <img
@@ -35,5 +36,13 @@ function getDialogTemplate(singlePokemon) {
         <div class="pokemon-types">
             ${getTypesTemplate(singlePokemon.types)}
         </div>
+
+        <div class="dialog-tabs">
+            <button type="button">Main</button>
+            <button type="button">Stats</button>
+            <button type="button">Evo Chain</button>
+        </div>
+
+        <div id="dialogTabContent"></div>
     `;
 }
