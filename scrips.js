@@ -1,4 +1,5 @@
 let statsChart = null;
+let currentPokemonIndex = 0;
 
 async function init() {
     await loadMorePokemon();
@@ -62,6 +63,7 @@ function disableLoadingSpinner() {
 function openPokemonDialog(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
         if (loadedPokemon[index].id === pokemonId) {
+            currentPokemonIndex = index;
             let singlePokemon = loadedPokemon[index];
 
             document.getElementById("dialogContent").innerHTML =
@@ -189,4 +191,18 @@ function closeOnBackgroundClick(event) {
     if (event.target === dialog) {
         closePokemonDialog();
     }
+}
+
+function changePokemon(direction) {
+    currentPokemonIndex = currentPokemonIndex + direction;
+
+    if (currentPokemonIndex < 0) {
+        currentPokemonIndex = loadedPokemon.length - 1;
+    }
+
+    if (currentPokemonIndex >= loadedPokemon.length) {
+        currentPokemonIndex = 0;
+    }
+
+    openPokemonDialog(loadedPokemon[currentPokemonIndex].id);
 }
