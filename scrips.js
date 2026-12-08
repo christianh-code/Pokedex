@@ -164,3 +164,16 @@ function renderStatsChart(singlePokemon) {
         }
     });
 }
+
+async function showEvolutionTab(pokemonId) {
+    for (let index = 0; index < loadedPokemon.length; index++) {
+        if (loadedPokemon[index].id === pokemonId) {
+            let evolutionChain =
+                await loadEvolutionChain(loadedPokemon[index]);
+
+            document.getElementById("dialogTabContent").innerHTML =
+                `<ul class="evolution-chain">${getEvolutionTemplate(evolutionChain)}</ul>`;
+            return;
+        }
+    }
+}

@@ -41,7 +41,7 @@ function getDialogTemplate(singlePokemon) {
         <div class="dialog-tabs">
             <button type="button" onclick="showMainTab(${singlePokemon.id})">Main</button>
             <button type="button" onclick="showStatsTab(${singlePokemon.id})">Stats</button>
-            <button type="button">Evo Chain</button>
+            <button type="button" onclick="showEvolutionTab(${singlePokemon.id})">Evo Chain</button>
         </div>
 
         <div id="dialogTabContent"></div>
@@ -75,4 +75,26 @@ function getStatsTemplate() {
             <canvas id="pokemonStatsChart"></canvas>
         </div>
     `;
+}
+
+function getEvolutionTemplate(chain) {
+    let pokemonId = chain.species.url.split("/")[6];
+    let name = chain.species.name;
+
+    let evolutionHTML = `
+        <li class="evolution-pokemon">
+            <img
+                class="evolution-image"
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonId}.png"
+                alt="${name}"
+            >
+            <span>${name.charAt(0).toUpperCase() + name.slice(1)}</span>
+        </li>
+    `;
+
+    for (let index = 0; index < chain.evolves_to.length; index++) {
+        evolutionHTML += getEvolutionTemplate(chain.evolves_to[index]);
+    }
+
+    return evolutionHTML;
 }

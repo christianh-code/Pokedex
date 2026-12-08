@@ -25,3 +25,14 @@ async function pokemonList() {
 
     pokemonOffset += pokemon.results.length;
 }
+
+async function loadEvolutionChain(singlePokemon) {
+    let speciesResponse = await fetch(singlePokemon.species.url);
+    let species = await speciesResponse.json();
+
+    let evolutionResponse = await fetch(species.evolution_chain.url);
+    let evolution = await evolutionResponse.json();
+
+    return evolution.chain;
+}
+
