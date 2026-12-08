@@ -1,24 +1,28 @@
 function getCardTemplate(singlePokemon, imgPokemon, pokemonTypes, pokemonId) {
-    return `<li class="cardtemplate type-${pokemonTypes[0].type.name}" onclick="openPokemonDialog(${pokemonId})">
-        <div class="card-heading">
-            <span class="pokemon-id">#${pokemonId}</span>
-            <p>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</p>
-        </div>
-        <img src="${imgPokemon}" alt="${singlePokemon.name}">
-        <div class="pokemon-types">
-            ${getTypesTemplate(pokemonTypes)}
-        </div>
-    </li>`;
-}
+    return `
+        <li class="cardtemplate type-${pokemonTypes[0].type.name}">
+            <button
+                class="card-button"
+                type="button"
+                data-id="card"
+                aria-label="Open details for ${singlePokemon.name}"
+                onclick="openPokemonDialog(${pokemonId})"
+            >
+                <span class="card-heading">
+                    <span class="pokemon-id">#${pokemonId}</span>
+                    <span class="pokemon-name">
+                        ${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}
+                    </span>
+                </span>
 
-function getTypesTemplate(pokemonTypes) {
-    let typesHTML = "";
+                <img src="${imgPokemon}" alt="${singlePokemon.name}" data-id="card-image">
 
-    for (let index = 0; index < pokemonTypes.length; index++) {
-        typesHTML += `<span class="pokemon-type">${pokemonTypes[index].type.name}</span>`;
-    }
-
-    return typesHTML;
+                <span class="pokemon-types">
+                    ${getTypesTemplate(pokemonTypes)}
+                </span>
+            </button>
+        </li>
+    `;
 }
 
 function getDialogTemplate(singlePokemon) {

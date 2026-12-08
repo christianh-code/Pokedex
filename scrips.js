@@ -52,7 +52,7 @@ function filterPokemonCards(searchText) {
     let cards = document.querySelectorAll("#PokemonList .cardtemplate");
     let matches = 0;
     for (let index = 0; index < cards.length; index++) {
-        let name = cards[index].querySelector("p").textContent.toLowerCase();
+        let name = cards[index].querySelector(".pokemon-name").textContent.toLowerCase();
         cards[index].style.display = "none";
         if (name.includes(searchText)) {
             cards[index].style.display = "flex";
