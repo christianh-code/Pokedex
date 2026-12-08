@@ -87,13 +87,22 @@ function showMainTab(pokemonId) {
 
 function getMainTemplate(singlePokemon) {
     return `
-        <p>Height: ${singlePokemon.height / 10} m</p>
-        <p>Weight: ${singlePokemon.weight / 10} kg</p>
-        <p>Base Experience: ${singlePokemon.base_experience}</p>
-        <p>Abilities:</p>
-        <ul>
-            ${getAbilitiesTemplate(singlePokemon.abilities)}
-        </ul>
+        <div class="main-property">
+            <span>Height:</span>
+            <span>${singlePokemon.height / 10} m</span>
+        </div>
+        <div class="main-property">
+            <span>Weight:</span>
+            <span>${singlePokemon.weight / 10} kg</span>
+        </div>
+        <div class="main-property">
+            <span>Base Experience:</span>
+            <span>${singlePokemon.base_experience}</span>
+        </div>
+        <div class="main-property">
+            <span>Abilities:</span>
+            <ul>${getAbilitiesTemplate(singlePokemon.abilities)}</ul>
+        </div>
     `;
 }
 
