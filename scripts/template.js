@@ -25,18 +25,26 @@ function getCardTemplate(singlePokemon, imgPokemon, pokemonTypes, pokemonId) {
     `;
 }
 
+function getTypesTemplate(pokemonTypes) {
+    let typesHTML = "";
+
+    for (let index = 0; index < pokemonTypes.length; index++) {
+        typesHTML += `<span class="pokemon-type">${pokemonTypes[index].type.name}</span>`;
+    }
+
+    return typesHTML;
+}
+
 function getDialogTemplate(singlePokemon) {
     return `
         <span class="dialog-pokemon-id">#${singlePokemon.id}</span>
-
         <h2>${singlePokemon.name.charAt(0).toUpperCase() + singlePokemon.name.slice(1)}</h2>
 
         <img
             class="type-${singlePokemon.types[0].type.name}"
             src="${singlePokemon.sprites.other["official-artwork"].front_default}"
             alt="${singlePokemon.name}"
-            data-id="dialog-image"
-        >
+            data-id="dialog-image">
 
         <div class="pokemon-types">
             ${getTypesTemplate(singlePokemon.types)}
@@ -71,6 +79,7 @@ function getDialogTemplate(singlePokemon) {
         <div id="dialogTabContent"></div>
     `;
 }
+
 function getMainTemplate(singlePokemon) {
     return `
         <div class="main-property">
@@ -90,6 +99,16 @@ function getMainTemplate(singlePokemon) {
             <ul>${getAbilitiesTemplate(singlePokemon.abilities)}</ul>
         </div>
     `;
+}
+
+function getAbilitiesTemplate(abilities) {
+    let abilitiesHTML = "";
+
+    for (let index = 0; index < abilities.length; index++) {
+        abilitiesHTML += `<li>${abilities[index].ability.name}</li>`;
+    }
+
+    return abilitiesHTML;
 }
 
 function getStatsTemplate() {
@@ -128,14 +147,4 @@ function getNotFoundTemplate() {
             No Pokémon found.
         </p>
     `;
-}
-
-function getTypesTemplate(pokemonTypes) {
-    let typesHTML = "";
-
-    for (let index = 0; index < pokemonTypes.length; index++) {
-        typesHTML += `<span class="pokemon-type">${pokemonTypes[index].type.name}</span>`;
-    }
-
-    return typesHTML;
 }

@@ -1,6 +1,7 @@
 let statsChart = null;
 let currentPokemonIndex = 0;
 
+
 async function init() {
     await loadMorePokemon();
 }
@@ -18,6 +19,16 @@ async function loadMorePokemon() {
 
     disableLoadingSpinner();
     loadButton.disabled = pokemon.next === null;
+}
+
+
+function showLoadingSpinner() {
+    document.getElementById("loadingSpinner").classList.remove("spinner-hidden");
+}
+
+
+function disableLoadingSpinner() {
+    document.getElementById("loadingSpinner").classList.add("spinner-hidden");
 }
 
 
@@ -48,6 +59,7 @@ function searchPokemon() {
     }
 }
 
+
 function filterPokemonCards(searchText) {
     let cards = document.querySelectorAll("#PokemonList .cardtemplate");
     let matches = 0;
@@ -62,13 +74,6 @@ function filterPokemonCards(searchText) {
     return matches;
 }
 
-function showLoadingSpinner() {
-    document.getElementById("loadingSpinner").classList.remove("spinner-hidden");
-}
-
-function disableLoadingSpinner() {
-    document.getElementById("loadingSpinner").classList.add("spinner-hidden");
-}
 
 function openPokemonDialog(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
@@ -86,9 +91,40 @@ function openPokemonDialog(pokemonId) {
     }
 }
 
+
 function closePokemonDialog() {
     document.getElementById("pokemonDialog").close();
 }
+
+
+function closeOnBackgroundClick(event) {
+    let dialog = document.getElementById("pokemonDialog");
+
+    if (event.target === dialog) {
+        closePokemonDialog();
+    }
+}
+
+
+function restorePageScroll() {
+    document.body.classList.remove("dialog-open");
+}
+
+
+function changePokemon(direction) {
+    currentPokemonIndex = currentPokemonIndex + direction;
+
+    if (currentPokemonIndex < 0) {
+        currentPokemonIndex = loadedPokemon.length - 1;
+    }
+
+    if (currentPokemonIndex >= loadedPokemon.length) {
+        currentPokemonIndex = 0;
+    }
+
+    openPokemonDialog(loadedPokemon[currentPokemonIndex].id);
+}
+
 
 function showMainTab(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
@@ -101,26 +137,6 @@ function showMainTab(pokemonId) {
 }
 
 
-
-function getAbilitiesTemplate(abilities) {
-    let abilitiesHTML = "";
-
-    for (let index = 0; index < abilities.length; index++) {
-        abilitiesHTML += `<li>${abilities[index].ability.name}</li>`;
-    }
-
-    return abilitiesHTML;
-}
-
-function getStatsValues(singlePokemon) {
-    let statsValues = [];
-
-    for (let index = 0; index < singlePokemon.stats.length; index++) {
-        statsValues.push(singlePokemon.stats[index].base_stat);
-    }
-
-    return statsValues;
-}
 function showStatsTab(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
         if (loadedPokemon[index].id === pokemonId) {
@@ -132,6 +148,32 @@ function showStatsTab(pokemonId) {
         }
     }
 }
+
+
+async function showEvolutionTab(pokemonId) {
+    for (let index = 0; index < loadedPokemon.length; index++) {
+        if (loadedPokemon[index].id === pokemonId) {
+            let evolutionChain =
+                await loadEvolutionChain(loadedPokemon[index]);
+
+            document.getElementById("dialogTabContent").innerHTML =
+                `<ul class="evolution-chain">${getEvolutionTemplate(evolutionChain)}</ul>`;
+            return;
+        }
+    }
+}
+
+
+function getStatsValues(singlePokemon) {
+    let statsValues = [];
+
+    for (let index = 0; index < singlePokemon.stats.length; index++) {
+        statsValues.push(singlePokemon.stats[index].base_stat);
+    }
+
+    return statsValues;
+}
+
 
 function renderStatsChart(singlePokemon) {
     if (statsChart !== null) {
@@ -176,43 +218,4 @@ function renderStatsChart(singlePokemon) {
             }
         }
     });
-}
-
-async function showEvolutionTab(pokemonId) {
-    for (let index = 0; index < loadedPokemon.length; index++) {
-        if (loadedPokemon[index].id === pokemonId) {
-            let evolutionChain =
-                await loadEvolutionChain(loadedPokemon[index]);
-
-            document.getElementById("dialogTabContent").innerHTML =
-                `<ul class="evolution-chain">${getEvolutionTemplate(evolutionChain)}</ul>`;
-            return;
-        }
-    }
-}
-
-function restorePageScroll() {
-    document.body.classList.remove("dialog-open");
-} 
-
-function closeOnBackgroundClick(event) {
-    let dialog = document.getElementById("pokemonDialog");
-
-    if (event.target === dialog) {
-        closePokemonDialog();
-    }
-}
-
-function changePokemon(direction) {
-    currentPokemonIndex = currentPokemonIndex + direction;
-
-    if (currentPokemonIndex < 0) {
-        currentPokemonIndex = loadedPokemon.length - 1;
-    }
-
-    if (currentPokemonIndex >= loadedPokemon.length) {
-        currentPokemonIndex = 0;
-    }
-
-    openPokemonDialog(loadedPokemon[currentPokemonIndex].id);
 }
