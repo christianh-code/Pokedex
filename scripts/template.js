@@ -43,15 +43,34 @@ function getDialogTemplate(singlePokemon) {
         </div>
 
         <div class="dialog-tabs">
-            <button type="button" onclick="showMainTab(${singlePokemon.id})">Main</button>
-            <button type="button" onclick="showStatsTab(${singlePokemon.id})">Stats</button>
-            <button type="button" onclick="showEvolutionTab(${singlePokemon.id})">Evo Chain</button>
+            <button
+                type="button"
+                aria-label="Show Pokémon main details"
+                onclick="showMainTab(${singlePokemon.id})"
+            >
+                Main
+            </button>
+
+            <button
+                type="button"
+                aria-label="Show Pokémon stats"
+                onclick="showStatsTab(${singlePokemon.id})"
+            >
+                Stats
+            </button>
+
+            <button
+                type="button"
+                aria-label="Show Pokémon evolution chain"
+                onclick="showEvolutionTab(${singlePokemon.id})"
+            >
+                Evo Chain
+            </button>
         </div>
 
         <div id="dialogTabContent"></div>
     `;
 }
-
 function getMainTemplate(singlePokemon) {
     return `
         <div class="main-property">
