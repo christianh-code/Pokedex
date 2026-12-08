@@ -257,6 +257,10 @@ body {
     text-align: center;
 }
 
+body.dialog-open {
+    overflow: hidden;
+}
+
 .page-footer p {
     margin: 0 0 8px;
 }
