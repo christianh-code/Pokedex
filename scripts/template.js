@@ -110,3 +110,13 @@ function getNotFoundTemplate() {
         </p>
     `;
 }
+
+function getTypesTemplate(pokemonTypes) {
+    let typesHTML = "";
+
+    for (let index = 0; index < pokemonTypes.length; index++) {
+        typesHTML += `<span class="pokemon-type">${pokemonTypes[index].type.name}</span>`;
+    }
+
+    return typesHTML;
+}
