@@ -9,97 +9,101 @@
     <link rel="stylesheet" href="./styles/responsiv.css">
     <link rel="stylesheet" href="./styles/overlay.css">
     <link rel="stylesheet" href="./styles/fonts.css">
-    
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="scrips.js" defer></script>
     <script src="scripts/api.js" defer></script>
     <script src="scripts/template.js" defer></script>
-
 </head>
+
 <body onload="init()">
- <header class="page-header">
-    <div class="header-content">
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-brand">
+                <img
+                    class="header-logo"
+                    src="./assets/icons/pokeball-logo.png"
+                    alt=""
+                >
+                <h1>Pokédex</h1>
+            </div>
 
-        <div class="header-brand">
-            <img class="header-logo"
-                 src="./assets/icons/pokeball-logo.png"
-                 alt="">
-            <h1>Pokédex</h1>
+            <div class="search-bar">
+                <input
+                    id="pokemonSearch"
+                    type="search"
+                    data-id="search-input"
+                    aria-label="Search Pokémon"
+                    placeholder="Enter at least 3 letters"
+                    minlength="3"
+                    oninput="checkSearchInput()"
+                >
+
+                <button
+                    id="searchButton"
+                    type="button"
+                    data-id="search-button"
+                    aria-label="Search Pokémon"
+                    onclick="searchPokemon()"
+                    disabled
+                >
+                    Search
+                </button>
+
+                <p id="searchHint" class="search-error d-none">
+                    Please enter at least 3 letters.
+                </p>
+            </div>
         </div>
+    </header>
 
-        <div class="search-bar">
-            <input
-                id="pokemonSearch"
-                type="search"
-                data-id="search-input"
-                aria-label="Search Pokémon"
-                placeholder="Enter at least 3 letters"
-                minlength="3"
-                oninput="checkSearchInput()">
-                
-
-            <button
-                id="searchButton"
-                type="button"
-                data-id="search-button"
-                aria-label="Search Pokémon"
-                onclick="searchPokemon()"
-                disabled
-            >
-                Search
-            </button>
-
-            <p id="searchHint" class="search-error d-none">
-                Please enter at least 3 letters.
-            </p>
-          </div>
-        </div>
-
-    </div>
- </header>
-
-
-    <main  id="mainContent" class="main-content"  data-id="content">
+    <main id="mainContent" class="main-content" data-id="content">
         <ul id="PokemonList"></ul>
+
         <button
-        onclick="loadMorePokemon()"
-        id="loadMoreButton"
-        type="button"
-        data-id="load-more-button"
-        aria-label="Load more Pokémon">Load More
+            id="loadMoreButton"
+            type="button"
+            data-id="load-more-button"
+            aria-label="Load more Pokémon"
+            onclick="loadMorePokemon()"
+        >
+            Load More
         </button>
 
-        <div id="loadingSpinner" class="loading-spinner spinner-hidden" role="status">
-        <img src="./assets/icons/pokeball-logo.png" alt="">
-        <p>Loading Pokémon…</p>
-    </div>
-        
+        <div
+            id="loadingSpinner"
+            class="loading-spinner spinner-hidden"
+            role="status"
+        >
+            <img src="./assets/icons/pokeball-logo.png" alt="">
+            <p>Loading Pokémon…</p>
+        </div>
     </main>
 
-<footer class="page-footer">
-    <a href="./Imprint.html">Imprint</a>
-</footer>
+    <footer class="page-footer">
+        <a href="./Imprint.html">Imprint</a>
+    </footer>
 
-<dialog
-    id="pokemonDialog"
-    class="pokemon-dialog"
-    data-id="dialog"
-    aria-label="Pokémon details"
-    onclose="restorePageScroll()"
-    onclick="closeOnBackgroundClick(event)"
->
-    <button
-        onclick="closePokemonDialog()"
-        id="closeDialogButton"
-        type="button"
-        data-id="close-dialog-button"
-        aria-label="Close Pokémon details"
+    <dialog
+        id="pokemonDialog"
+        class="pokemon-dialog"
+        data-id="dialog"
+        aria-label="Pokémon details"
+        onclose="restorePageScroll()"
+        onclick="closeOnBackgroundClick(event)"
     >
-        X
-    </button>
+        <button
+            id="closeDialogButton"
+            type="button"
+            data-id="close-dialog-button"
+            aria-label="Close Pokémon details"
+            onclick="closePokemonDialog()"
+        >
+            X
+        </button>
 
-    <div id="dialogContent" data-id="overlay-pokemon-name"></div>
+        <div id="dialogContent" data-id="overlay-pokemon-name"></div>
+
         <div class="dialog-navigation">
             <button
                 type="button"
@@ -107,7 +111,7 @@
                 aria-label="Previous Pokémon"
                 onclick="changePokemon(-1)"
             >
-                Previous
+                <img src="./assets/icons/arrow-button-left.svg" alt="">
             </button>
 
             <button
@@ -116,12 +120,9 @@
                 aria-label="Next Pokémon"
                 onclick="changePokemon(1)"
             >
-                Next
+                <img src="./assets/icons/arrow-button-right.svg" alt="">
             </button>
         </div>
-</dialog>
-
-
-
+    </dialog>
 </body>
 </html>
