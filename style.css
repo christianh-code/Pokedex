@@ -276,3 +276,7 @@ body.dialog-open {
 .imprint-content a {
     color: white;
 }
+
+body.dialog-open {
+    overflow: hidden;
+}

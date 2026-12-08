@@ -178,3 +178,7 @@ async function showEvolutionTab(pokemonId) {
         }
     }
 }
+
+function restorePageScroll() {
+    document.body.classList.remove("dialog-open");
+}
