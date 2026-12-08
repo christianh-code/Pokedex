@@ -98,3 +98,11 @@ function getEvolutionTemplate(chain) {
 
     return evolutionHTML;
 }
+
+function getNotFoundTemplate() {
+    return `
+        <p class="not-found" data-id="not-found">
+            No Pokémon found.
+        </p>
+    `;
+}

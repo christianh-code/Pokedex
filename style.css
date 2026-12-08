@@ -288,3 +288,9 @@ body.dialog-open {
 .cardtemplate.type-poison img {
     background-color: #a040a0;
 }
+
+.not-found {
+    color: white;
+    text-align: center;
+    margin: 20px 0;
+}

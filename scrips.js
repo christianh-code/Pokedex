@@ -39,17 +39,27 @@ function searchPokemon() {
     let searchText = document.getElementById("pokemonSearch").value.trim().toLowerCase();
     if (searchText.length < 3) return;
 
-    let cards = document.querySelectorAll("#PokemonList .cardtemplate");
+    let matches = filterPokemonCards(searchText);
+    let searchMessage = document.getElementById("searchMessage");
+    searchMessage.innerHTML = "";
 
+    if (matches === 0) {
+        searchMessage.innerHTML = getNotFoundTemplate();
+    }
+}
+
+function filterPokemonCards(searchText) {
+    let cards = document.querySelectorAll("#PokemonList .cardtemplate");
+    let matches = 0;
     for (let index = 0; index < cards.length; index++) {
         let name = cards[index].querySelector("p").textContent.toLowerCase();
-
+        cards[index].style.display = "none";
         if (name.includes(searchText)) {
             cards[index].style.display = "flex";
-        } else {
-            cards[index].style.display = "none";
+            matches++;
         }
     }
+    return matches;
 }
 
 function showLoadingSpinner() {
