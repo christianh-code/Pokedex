@@ -280,3 +280,11 @@ body.dialog-open {
 body.dialog-open {
     overflow: hidden;
 }
+
+.cardtemplate.type-normal img {
+    background-color: #a8a878;
+}
+
+.cardtemplate.type-poison img {
+    background-color: #a040a0;
+}

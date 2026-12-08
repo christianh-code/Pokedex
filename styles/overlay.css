@@ -183,3 +183,11 @@
     margin: 0;
     object-fit: contain;
 }
+
+.pokemon-dialog .type-normal {
+    background-color: #a8a878;
+}
+
+.pokemon-dialog .type-poison {
+    background-color: #a040a0;
+}
