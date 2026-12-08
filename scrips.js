@@ -1,3 +1,5 @@
+let statsChart = null;
+
 async function init() {
     await loadMorePokemon();
 }
@@ -85,26 +87,7 @@ function showMainTab(pokemonId) {
     }
 }
 
-function getMainTemplate(singlePokemon) {
-    return `
-        <div class="main-property">
-            <span>Height:</span>
-            <span>${singlePokemon.height / 10} m</span>
-        </div>
-        <div class="main-property">
-            <span>Weight:</span>
-            <span>${singlePokemon.weight / 10} kg</span>
-        </div>
-        <div class="main-property">
-            <span>Base Experience:</span>
-            <span>${singlePokemon.base_experience}</span>
-        </div>
-        <div class="main-property">
-            <span>Abilities:</span>
-            <ul>${getAbilitiesTemplate(singlePokemon.abilities)}</ul>
-        </div>
-    `;
-}
+
 
 function getAbilitiesTemplate(abilities) {
     let abilitiesHTML = "";
@@ -114,4 +97,70 @@ function getAbilitiesTemplate(abilities) {
     }
 
     return abilitiesHTML;
+}
+
+function getStatsValues(singlePokemon) {
+    let statsValues = [];
+
+    for (let index = 0; index < singlePokemon.stats.length; index++) {
+        statsValues.push(singlePokemon.stats[index].base_stat);
+    }
+
+    return statsValues;
+}
+function showStatsTab(pokemonId) {
+    for (let index = 0; index < loadedPokemon.length; index++) {
+        if (loadedPokemon[index].id === pokemonId) {
+            document.getElementById("dialogTabContent").innerHTML =
+                getStatsTemplate();
+
+            renderStatsChart(loadedPokemon[index]);
+            return;
+        }
+    }
+}
+
+function renderStatsChart(singlePokemon) {
+    if (statsChart !== null) {
+        statsChart.destroy();
+    }
+
+    let canvas = document.getElementById("pokemonStatsChart");
+
+    statsChart = new Chart(canvas, {
+        type: "bar",
+        data: {
+            labels: [
+                "HP", "Attack", "Defense",
+                "Special Attack", "Special Defense", "Speed"
+            ],
+            datasets: [{
+                label: "Base Stats",
+                data: getStatsValues(singlePokemon),
+                backgroundColor: "#ef5350"
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "white"
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    });
 }
