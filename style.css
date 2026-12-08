@@ -43,7 +43,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-.cardtemplate p {
+.cardtemplate .pokemon-name {
     width: 100%;
     margin: 0;
     padding: 14px;
@@ -95,7 +95,7 @@ body {
     padding: 14px;
 }
 
-.card-heading p {
+.card-heading .pokemon-name {
     width: auto;
     flex: 1;
     padding: 0;
@@ -134,7 +134,6 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    
 }
 
 .header-content h1 {
@@ -162,7 +161,6 @@ body {
     max-width: 100%;
     flex-wrap: wrap;
     position: relative;
-
 }
 
 .search-bar input {
@@ -275,10 +273,6 @@ body.dialog-open {
 
 .imprint-content a {
     color: white;
-}
-
-body.dialog-open {
-    overflow: hidden;
 }
 
 .cardtemplate.type-normal img {
