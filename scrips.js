@@ -181,4 +181,12 @@ async function showEvolutionTab(pokemonId) {
 
 function restorePageScroll() {
     document.body.classList.remove("dialog-open");
+} 
+
+function closeOnBackgroundClick(event) {
+    let dialog = document.getElementById("pokemonDialog");
+
+    if (event.target === dialog) {
+        closePokemonDialog();
+    }
 }
