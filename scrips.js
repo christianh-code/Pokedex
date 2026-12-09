@@ -39,6 +39,11 @@ function checkSearchInput() {
     } else {
         searchHint.classList.add("d-none");
     }
+
+    if (searchText.length === 0) {
+        filterPokemonCards("");
+        document.getElementById("searchMessage").innerHTML = "";
+    }
 }
 
 function searchPokemon() {
