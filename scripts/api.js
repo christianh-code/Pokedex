@@ -4,7 +4,6 @@ let pokemonLimit = 30;
 let pokemonOffset = 0;
 let loadedPokemon = [];
 
-
 async function pokemonList() {
     let response = await fetch(
     `https://pokeapi.co/api/v2/pokemon?limit=${pokemonLimit}&offset=${pokemonOffset}`
@@ -25,7 +24,6 @@ async function pokemonList() {
 
     pokemonOffset += pokemon.results.length;
 }
-
 
 async function loadEvolutionChain(singlePokemon) {
     let speciesResponse = await fetch(singlePokemon.species.url);

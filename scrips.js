@@ -6,7 +6,6 @@ async function init() {
     await loadMorePokemon();
 }
 
-
 async function loadMorePokemon() {
     let loadButton = document.getElementById("loadMoreButton");
 
@@ -21,16 +20,13 @@ async function loadMorePokemon() {
     loadButton.disabled = pokemon.next === null;
 }
 
-
 function showLoadingSpinner() {
     document.getElementById("loadingSpinner").classList.remove("spinner-hidden");
 }
 
-
 function disableLoadingSpinner() {
     document.getElementById("loadingSpinner").classList.add("spinner-hidden");
 }
-
 
 function checkSearchInput() {
     let searchText = document.getElementById("pokemonSearch").value.trim();
@@ -45,7 +41,6 @@ function checkSearchInput() {
     }
 }
 
-
 function searchPokemon() {
     let searchText = document.getElementById("pokemonSearch").value.trim().toLowerCase();
     if (searchText.length < 3) return;
@@ -58,7 +53,6 @@ function searchPokemon() {
         searchMessage.innerHTML = getNotFoundTemplate();
     }
 }
-
 
 function filterPokemonCards(searchText) {
     let cards = document.querySelectorAll("#PokemonList .cardtemplate");
@@ -73,7 +67,6 @@ function filterPokemonCards(searchText) {
     }
     return matches;
 }
-
 
 function openPokemonDialog(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
@@ -91,11 +84,9 @@ function openPokemonDialog(pokemonId) {
     }
 }
 
-
 function closePokemonDialog() {
     document.getElementById("pokemonDialog").close();
 }
-
 
 function closeOnBackgroundClick(event) {
     let dialog = document.getElementById("pokemonDialog");
@@ -105,11 +96,9 @@ function closeOnBackgroundClick(event) {
     }
 }
 
-
 function restorePageScroll() {
     document.body.classList.remove("dialog-open");
 }
-
 
 function changePokemon(direction) {
     currentPokemonIndex = currentPokemonIndex + direction;
@@ -125,7 +114,6 @@ function changePokemon(direction) {
     openPokemonDialog(loadedPokemon[currentPokemonIndex].id);
 }
 
-
 function showMainTab(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
         if (loadedPokemon[index].id === pokemonId) {
@@ -135,7 +123,6 @@ function showMainTab(pokemonId) {
         }
     }
 }
-
 
 function showStatsTab(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
@@ -148,7 +135,6 @@ function showStatsTab(pokemonId) {
         }
     }
 }
-
 
 async function showEvolutionTab(pokemonId) {
     for (let index = 0; index < loadedPokemon.length; index++) {
@@ -163,7 +149,6 @@ async function showEvolutionTab(pokemonId) {
     }
 }
 
-
 function getStatsValues(singlePokemon) {
     let statsValues = [];
 
@@ -173,7 +158,6 @@ function getStatsValues(singlePokemon) {
 
     return statsValues;
 }
-
 
 function renderStatsChart(singlePokemon) {
     if (statsChart !== null) {
