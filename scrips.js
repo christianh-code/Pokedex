@@ -82,6 +82,8 @@ function openPokemonDialog(pokemonId) {
             document.getElementById("dialogContent").innerHTML =
                 getDialogTemplate(singlePokemon);
 
+            showMainTab(pokemonId);
+
             document.body.classList.add("dialog-open");
             document.getElementById("pokemonDialog").showModal();
             return;
