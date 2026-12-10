@@ -23,8 +23,7 @@
                 <img
                     class="header-logo"
                     src="./assets/icons/pokeball-logo.png"
-                    alt=""
-                >
+                    alt="">
                 <h1>Pokedex</h1>
             </div>
 
@@ -36,8 +35,7 @@
                     aria-label="Search Pokémon"
                     placeholder="Enter at least 3 letters"
                     minlength="3"
-                    oninput="checkSearchInput()"
-                >
+                    oninput="checkSearchInput()">
 
                 <button
                     id="searchButton"
@@ -45,8 +43,7 @@
                     data-id="search-button"
                     aria-label="Search Pokémon"
                     onclick="searchPokemon()"
-                    disabled
-                >
+                    disabled>
                     Search
                 </button>
 
@@ -58,8 +55,17 @@
     </header>
 
     <main id="mainContent" class="main-content" data-id="content">
+  
+
         <div id="searchMessage"></div>
          <ul id="PokemonList"></ul>
+            <button
+                id="resetSearchButton"
+                class="reset-hidden"
+                type="button"
+                onclick="resetSearch()">
+                Back to overview
+            </button>
        
 
         <button
@@ -67,16 +73,14 @@
             type="button"
             data-id="load-more-button"
             aria-label="Load more Pokémon"
-            onclick="loadMorePokemon()"
-        >
+            onclick="loadMorePokemon()">
             Load More
         </button>
 
         <div
             id="loadingSpinner"
             class="loading-spinner spinner-hidden"
-            role="status"
-        >
+            role="status">
             <img src="./assets/icons/pokeball-logo.png" alt="">
             <p>Loading Pokémon…</p>
         </div>
@@ -92,15 +96,13 @@
         data-id="dialog"
         aria-label="Pokémon details"
         onclose="restorePageScroll()"
-        onclick="closeOnBackgroundClick(event)"
-    >
+        onclick="closeOnBackgroundClick(event)">
         <button
             id="closeDialogButton"
             type="button"
             data-id="close-dialog-button"
             aria-label="Close Pokémon details"
-            onclick="closePokemonDialog()"
-        >
+            onclick="closePokemonDialog()">
             X
         </button>
 
@@ -111,8 +113,7 @@
                 type="button"
                 data-id="prev-button"
                 aria-label="Previous Pokémon"
-                onclick="changePokemon(-1)"
-            >
+                onclick="changePokemon(-1)">
                 <img src="./assets/icons/arrow-button-left.svg" alt="">
             </button>
 
@@ -120,8 +121,7 @@
                 type="button"
                 data-id="next-button"
                 aria-label="Next Pokémon"
-                onclick="changePokemon(1)"
-            >
+                onclick="changePokemon(1)">
                 <img src="./assets/icons/arrow-button-right.svg" alt="">
             </button>
         </div>

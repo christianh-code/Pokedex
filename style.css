@@ -152,6 +152,8 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    color: inherit;
+    text-decoration: none;
 }
 
 .search-bar {
@@ -300,4 +302,56 @@ body.dialog-open {
     color: inherit;
     font: inherit;
     cursor: pointer;
+}
+
+.header-title {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.header-back-link,
+#resetSearchButton {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #ef5350;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.header-back-link:hover,
+#resetSearchButton:hover {
+    background-color: #d32f2f;
+}
+
+#resetSearchButton {
+    display: block;
+    margin: 0 auto 24px;
+}
+
+#resetSearchButton.reset-hidden {
+    display: none;
+}
+
+#resetSearchButton {
+    display: block;
+    margin: 24px auto 0;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ef5350;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#resetSearchButton:hover {
+    background-color: #d32f2f;
+}
+
+#loadMoreButton.search-hidden,
+#resetSearchButton.reset-hidden {
+    display: none;
 }
